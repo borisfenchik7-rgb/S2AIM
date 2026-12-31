@@ -111,8 +111,8 @@ class AimService : Service() {
             val box = r.boundingBox
             val cx = box.centerX()
             val cy = box.centerY()
-            val dist = Math.hypot((cx - screenCx).toDouble(), (cy - screenCy).toDouble())
-            val score = category.score / (1f + dist / 100f)
+            val dist = Math.hypot((cx - screenCx).toDouble(), (cy - screenCy).toDouble()).toFloat()
+val score = category.score / (1f + dist / 100f)
 
             if (score > bestScore) {
                 bestScore = score
@@ -130,11 +130,11 @@ class AimService : Service() {
             val realScreenCx = screenCx / SCALE
             val realScreenCy = screenCy / SCALE
 
-            val dx = realTx - realScreenCx
-            val dy = realTy - realScreenCy
+            val dx = (realTx - realScreenCx).toFloat()
+val dy = (realTy - realScreenCy).toFloat()
 
-            val distToCenter = Math.hypot(dx.toDouble(), dy.toDouble())
-            val aimZonePx = realW * AIM_ZONE_FRAC
+val distToCenter = Math.hypot(dx.toDouble(), dy.toDouble()).toFloat()
+val aimZonePx = realW * AIM_ZONE_FRAC
 
             if (aimEnabled && distToCenter > aimZonePx) {
                 AimAccessibilityService.instance?.swipe(
