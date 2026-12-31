@@ -125,10 +125,10 @@ val score = category.score / (1f + dist / 100f)
             val targetX = box.centerX()
             val targetY = box.top + box.height() * 0.25f
 
-            val realTx = targetX / SCALE
-            val realTy = targetY / SCALE
-            val realScreenCx = screenCx / SCALE
-            val realScreenCy = screenCy / SCALE
+            val realTx = (targetX / SCALE).toFloat()
+val realTy = (targetY / SCALE).toFloat()
+val realScreenCx = (screenCx / SCALE).toFloat()
+val realScreenCy = (screenCy / SCALE).toFloat()
 
             val dx = (realTx - realScreenCx).toFloat()
 val dy = (realTy - realScreenCy).toFloat()
