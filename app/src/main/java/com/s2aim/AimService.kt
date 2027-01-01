@@ -39,7 +39,14 @@ class AimService : Service() {
         val resultCode = intent?.getIntExtra("resultCode", -1) ?: return START_NOT_STICKY
         val data = intent.getParcelableExtra<Intent>("data") ?: return START_NOT_STICKY
 
-        val manager = getSystemService(MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
+        val notification = buildNotification()
+if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+    startForeground(1, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION)
+} else {
+    startForeground(1, notification)
+}
+
+val manager = getSystemService(MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
         mediaProjection = manager.getMediaProjection(resultCode, data)
 
         val metrics = DisplayMetrics()
@@ -160,5 +167,22 @@ val aimZonePx = realW * AIM_ZONE_FRAC
         super.onDestroy()
     }
 
+    private fun buildNotification(): Notification {
+    val channelId = "s2aim_channel"
+    val manager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        val channel = NotificationChannel(
+            channelId,
+            "S2Aim",
+            NotificationManager.IMPORTANCE_LOW
+        )
+        manager.createNotificationChannel(channel)
+    }
+    return Notification.Builder(this, channelId)
+        .setContentTitle("S2Aim")
+        .setContentText("Auto-aim running")
+        .setSmallIcon(android.R.drawable.ic_menu_info_details)
+        .build()
+}
     override fun onBind(intent: Intent?): IBinder? = null
 }
