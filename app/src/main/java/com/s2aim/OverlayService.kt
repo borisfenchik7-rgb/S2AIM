@@ -11,6 +11,10 @@ import android.view.WindowManager
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.Switch
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.os.Build
 
 class OverlayService : Service() {
 
@@ -20,11 +24,29 @@ class OverlayService : Service() {
     private var menuVisible = false
 
     override fun onCreate() {
-        super.onCreate()
-        windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
-        createFloatingButton()
-        createMenu()
+    super.onCreate()
+
+    val channelId = "overlay_channel"
+    val manager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        val channel = NotificationChannel(
+            channelId,
+            "S2Aim Overlay",
+            NotificationManager.IMPORTANCE_LOW
+        )
+        manager.createNotificationChannel(channel)
     }
+    val notification = Notification.Builder(this, channelId)
+        .setContentTitle("S2Aim")
+        .setContentText("Overlay running")
+        .setSmallIcon(android.R.drawable.ic_menu_info_details)
+        .build()
+    startForeground(2, notification)
+
+    windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
+    createFloatingButton()
+    createMenu()
+}
 
     private fun createFloatingButton() {
         val prefs = getSharedPreferences("s2aim", MODE_PRIVATE)
