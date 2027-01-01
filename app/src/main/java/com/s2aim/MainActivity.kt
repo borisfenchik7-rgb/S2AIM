@@ -74,7 +74,7 @@ class MainActivity : AppCompatActivity() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == REQUEST_CODE && resultCode == RESULT_OK && data != null) {
-            startService(Intent(this, OverlayService::class.java))
+            startForegroundService(Intent(this, OverlayService::class.java))
             val serviceIntent = Intent(this, AimService::class.java).apply {
                 putExtra("resultCode", resultCode)
                 putExtra("data", data)
