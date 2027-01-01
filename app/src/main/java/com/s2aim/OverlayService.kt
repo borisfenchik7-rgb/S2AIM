@@ -25,24 +25,6 @@ class OverlayService : Service() {
 
     override fun onCreate() {
     super.onCreate()
-
-    val channelId = "overlay_channel"
-    val manager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-        val channel = NotificationChannel(
-            channelId,
-            "S2Aim Overlay",
-            NotificationManager.IMPORTANCE_LOW
-        )
-        manager.createNotificationChannel(channel)
-    }
-    val notification = Notification.Builder(this, channelId)
-        .setContentTitle("S2Aim")
-        .setContentText("Overlay running")
-        .setSmallIcon(android.R.drawable.ic_menu_info_details)
-        .build()
-    startForeground(2, notification)
-
     windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
     createFloatingButton()
     createMenu()
